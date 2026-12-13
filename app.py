@@ -5,7 +5,7 @@ import re
 import sqlite3
 import time
 from collections import defaultdict, deque
-from flask import Flask, jsonify, render_template, request, send_from_directory
+from flask import Flask, jsonify, render_template, request
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE, "messages.db")
@@ -46,7 +46,7 @@ def rate_limited(ip, window=600, limit=5):
 
 @app.get("/")
 def index():
-    return send_from_directory(app.static_folder, "index.html")
+    return app.send_static_file("index.html")
 
 
 @app.get("/admin")
